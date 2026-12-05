@@ -1,5 +1,5 @@
 module "canteen_api_ecr" {
-  source = "git::https://github.com/Darshanbc/devops-workshop-terraform-modules.git//ecr?ref=ecr-module&depth=1"
+  source = "git::https://github.com/varun-karmikanda/devops-workshop-terraform-modules.git//ecr?ref=ecr-module&depth=1"
 
   repository_name                        = var.repository_name
   image_tag_mutability                   = var.image_tag_mutability

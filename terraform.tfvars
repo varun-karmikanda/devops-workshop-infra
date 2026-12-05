@@ -1,8 +1,32 @@
 aws_region                             = "ap-south-1"
 aws_profile                            = "dev-terraform"
 
+ami_id        = "ami-00f9432980e1a6641"
+instance_type = "t3.large"
+subnet_id     = "subnet-0e31083c071d01142"
+ingress_rules = [
+  {
+    description = "SSH from the student IP"
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  },
+  {
+    description = "HTTP access to Jenkins"
+    from_port   = 8080
+    to_port     = 8080
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+]
+
+fileName       = "jenkins_key"
+filePermission = "0600"
+
 # ECR repository settings
-repository_name                        = "canteen-api-67-261100610029git "
+repository_name                        = "canteen-api-67-261100610029"
 image_tag_mutability                   = "IMMUTABLE"
 image_tag_mutability_exclusion_filters = []
 scan_on_push                           = true
